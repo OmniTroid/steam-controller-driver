@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Steam Controller RC</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark">
+          <!-- inline logo if you want one -->
+        </div>
+        <div class="brand-text">
+          <h1 data-i18n="app.title">Steam Controller RC</h1>
+          <p data-i18n="app.subtitle">Remote Control</p>
+        </div>
+      </div>
+
+      <div id="conn-chip" class="chip" hidden>
+        <span class="dot"></span>
+        <span id="conn-chip-text" data-i18n="chip.linked">controller linked</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- Browser doesn't support WebHID -->
+      <section id="screen-unsupported" class="screen" hidden>
+        <h2 data-i18n="unsupported.title">Unfortunately your device is not supported</h2>
+        <p data-i18n-html="unsupported.lede"></p>
+        <img src="./hero_sad.png" alt="" class="hero" />
+      </section>
+
+      <!-- No controller linked / previously linked but absent -->
+      <section id="screen-connect" class="screen" hidden>
+        <h2 id="connect-title" data-i18n="connect.title">Link your controller</h2>
+        <p id="connect-lede" data-i18n-html="connect.lede"></p>
+        <button id="btn-connect" type="button" data-i18n="connect.button">Select a controller</button>
+        <p id="connect-hint" class="hint" data-i18n-html="connect.hint"></p>
+        <p id="connect-status" class="status" role="alert"></p>
+      </section>
+
+      <!-- Linked but not powered on -->
+      <section id="screen-await" class="screen" hidden>
+        <h2 data-i18n="await.title">Turn on your controller</h2>
+        <p data-i18n-html="await.lede"></p>
+        <img src="./hero.png" alt="" class="hero" />
+      </section>
+
+      <!-- Driving -->
+      <section id="screen-drive" class="screen" hidden>
+        <div class="keys">
+          <button
+            class="key disabled"
+            data-action="reverse"
+            disabled
+            data-i18n-title="drive.noReverseTitle"
+          >
+            <span data-i18n="drive.na">n/a</span>
+          </button>
+          <button class="key" data-action="forward">
+            <span data-i18n="drive.fwd">fwd</span>
+          </button>
+          <button class="key" data-action="left">
+            <span data-i18n="drive.left">left</span>
+          </button>
+          <button class="key" data-action="right">
+            <span data-i18n="drive.right">right</span>
+          </button>
+        </div>
+
+        <p class="caption" data-i18n-html="drive.caption"></p>
+
+        <div class="speed">
+          <span data-i18n="drive.speedLabel">Speed</span>
+          <button
+            id="speed-dec"
+            type="button"
+            data-i18n-title="drive.slowerTitle"
+            aria-label="Slower"
+          >−</button>
+          <div id="speed-meter" class="meter"></div>
+          <span id="speed-value">100</span>
+          <button
+            id="speed-inc"
+            type="button"
+            data-i18n-title="drive.fasterTitle"
+            aria-label="Faster"
+          >+</button>
+        </div>
+
+        <button
+          id="btn-estop"
+          type="button"
+          class="estop"
+          data-i18n-title="drive.stopTitle"
+        >
+          <span class="estop-main" data-i18n="drive.stop">STOP</span>
+          <span class="estop-sub" data-i18n="drive.stopSub">space · in case of emergency</span>
+        </button>
+      </section>
+    </main>
+
+    <footer>
+      <p data-i18n-html="footer.disclaimer"></p>
+      <a
+        id="dev-link"
+        href="#dev"
+        data-i18n="footer.devLink"
+        data-i18n-title="footer.devLinkTitle"
+      >dev</a>
+    </footer>
+
+    <aside
+      id="dev-drawer"
+      hidden
+      data-i18n-label="dev.drawerLabel"
+      aria-label="Developer tools"
+    ></aside>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
